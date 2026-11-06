@@ -26,20 +26,19 @@ def loadAllWorkbenches():
     from PySide.QtGui import QIcon, QPixmap, QAction, QGuiApplication
 
     activeWorkbench = Gui.activeWorkbench().name()
-
-    # # Define a QProgressBar as a counter dialog
-    # progressBar = QProgressBar(minimum=0, value=0)
-    # progressBar.setWindowFlags(Qt.WindowType.Dialog | Qt.WindowType.WindowStaysOnTopHint)
-    # progressBar.setMinimumSize(300, 20)
-
-    # # Get the stylesheet from the main window and use it for this form
-    # progressBar.setStyleSheet("background-color: " + StyleMapping_SearchBar.ReturnStyleItem("Background_Color") + ";")
-
-    # # Get the main window from FreeCAD
-    # mw = Gui.getMainWindow()
-    # # Center the widget
-    # cp = QGuiApplication.screenAt(mw.pos()).geometry().center()
-    # lbl.move(cp)
+    
+    # Temporarily disable popups for the some workbenches like the BIM workbench. They need to have a parameter to disable certain popups
+    ListPreferences = [
+        ["User parameter:BaseApp/Preferences/Mod/BIM", "FirstTime"],
+        ["User parameter:BaseApp/Preferences/Mod/SearchBar", "ShowChangeDialog"]
+    ]
+    ListPreferencesToReset = []
+    for item in ListPreferences:
+        preferences = App.ParamGet(item[0])
+        Value = preferences.GetBool(item[1])
+        if Value is True:
+            preferences.SetBool(item[1], False)
+            ListPreferencesToReset.append(item)
 
     progressBar.show()
     lst = Gui.listWorkbenches()
@@ -56,6 +55,11 @@ def loadAllWorkbenches():
             pass
     # progressBar.close()
     Gui.activateWorkbench(activeWorkbench)
+    
+    # Reset preferences if needed
+    for item in ListPreferencesToReset:
+        preferences = App.ParamGet(item[0])
+        preferences.SetBool(item[1], True)
     return
 
 
