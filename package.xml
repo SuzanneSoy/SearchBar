@@ -5,7 +5,7 @@
 
   <description>Adds a search bar widget for tools, document objects, and preferences</description>
 
-  <version>1.8.4</version>
+  <version>1.8.5</version>
 
   <date>2022-06-01</date>
 
@@ -29,6 +29,7 @@
       <classname>SearchBar</classname>
       <icon>Resources/Icons/Tango-System-search.svg</icon>
       <subdirectory>./</subdirectory>
+      <depend type="python">defusedxml</depend>
       <tag>search</tag>
       <tag>widget</tag>
       <tag>ui/ux</tag>
